@@ -1,0 +1,51 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "A scatterplot showing body mass and flipper lengths of penguins.",
+  "data": {
+    "url": "https://raw.githubusercontent.com/Aste0071/FIT3175Assigment2/refs/heads/main/VIC%20Local%20Gov%20Area%20SEIFA%202021.csv"
+  },
+  "title": "Social-economic score for Victorian government areas",
+"transform": [
+    {"filter": "datum.MaxScore > Max_selection"}
+  ],
+"layer": [{
+  "mark": {"type": "point", "tooltip": true},
+  "encoding": {
+    "x": {
+      "field": "Score",
+      "type": "quantitative",
+      "scale": {"zero": false}
+    },
+    "y": {
+      "field": "Usual Resident Population",
+      "type": "quantitative",
+      "scale": {"zero": false}
+    },
+    
+    "color": {"field": "Minimum score for SA1s in area", "type": "quantitative","title": "Minimum Score in area"}
+  }},
+   
+  
+  {
+      "mark": "rule",
+      "encoding": {
+        "x": {"field": "Score", "aggregate": "mean"},
+        "size": {"value": 2},
+        "color": {"value": "red"}
+      }
+    }
+    
+],
+"params": [
+ {
+ "name": "Max_selection",
+ "value": 1020,
+ "bind": {
+ "input": "range",
+ "min": 1020,
+ "max": 1200,
+ "step": 10,
+ "name": "Set lower bound of maximum score in area:  "
+ }
+ }]
+}  
